@@ -1,7 +1,3 @@
-<!-- ========================================================= -->
-<!--                         BANNER                            -->
-<!-- ========================================================= -->
-
 <h1 align="center">
   NanoProcessor using VHDL
 </h1>
@@ -10,15 +6,13 @@
   A Modular 4-bit NanoProcessor Designed Using VHDL and Implemented on Basys 3 FPGA
 </p>
 
-
-
 ---
 
 ## 📖 Overview
 
 This project presents the design and implementation of a **4-bit NanoProcessor** using **VHDL**. The processor follows a **modular hardware architecture**, allowing each functional block to be independently designed, verified, and integrated into the complete system.
 
-The project was developed as part of the **Computer Organization & Digital Design Laboratory** and successfully implemented on the **Basys 3 FPGA** using **Xilinx Vivado**.
+The project was developed as part of the **CS1050 — Computer Organization & Digital Design Laboratory** and successfully implemented on the **Basys 3 FPGA** using **Xilinx Vivado**.
 
 The repository contains both the **Basic** and **Extended** versions of the NanoProcessor together with their source code, FPGA bitstreams, documentation, and implementation resources.
 
@@ -40,8 +34,6 @@ The repository contains both the **Basic** and **Extended** versions of the Nano
 - FPGA Implementation
 - Functional Simulation
 
----
-
 ### 🚀 Version 2 (Extended)
 
 Includes every feature from Version 1 together with:
@@ -57,57 +49,34 @@ Includes every feature from Version 1 together with:
 - Enhanced Instruction Set
 - Improved FPGA Demonstration
 
-
 ---
 
-# 📂 Repository Structure
+## 📂 Repository Structure
 
-```
-NanoProcessor-VHDL/
-
+```text
+NanoProcessor/
 ├── README.md
-├── LICENSE
-├── .gitignore
-│
-├── docs/
-│   ├── NanoProcessor_Lab_Report.pdf
-│   ├── User_Manual_V1.pdf
-│   ├── User_Manual_V2.pdf
-│   │
-│   └── images/
-│       ├── architecture.png
-│       ├── datapath.png
-│       ├── instruction_format.png
-│       ├── rtl.png
-│       ├── simulation.png
-│       └── fpga_output.png
-│
 ├── bitstreams/
 │   ├── v1_basic/
 │   │   └── nanoprocessor_v1.bit
-│   │
 │   └── v2_extended/
 │       └── nanoprocessor_v2.bit
-│
-├── source/
-│   ├── v1_basic/
-│   └── v2_extended/
-│
 ├── constraints/
-│   └── Basys3.xdc
-│
-└── screenshots/
-    ├── architecture.png
-    ├── waveform.png
-    ├── board.jpg
-    └── output.jpg
+│   └── Basys3_Master.xdc
+├── docs/
+│   ├── Manual_for_Version_1_(basic).txt
+│   ├── Manual_for_Version_2_(extended).txt
+│   └── NanoProcessort_LabReport.pdf
+└── source/
+    ├── v1_basic/
+    └── v2_extended/
 ```
 
 ---
 
-# 🏗 System Architecture
+## 🏗 System Architecture
 
-```
+```text
                 +------------------+
                 |   Program ROM    |
                 +------------------+
@@ -151,63 +120,20 @@ NanoProcessor-VHDL/
 
 ---
 
-# ⚙ Processor Components
+## ⚙ Processor Components
 
-## Control Unit
+- **Control Unit:** Responsible for instruction fetch, decoding, and generation of control signals required for processor execution.
+- **Program Counter:** Maintains the address of the next instruction stored in Program ROM.
+- **Program ROM:** Stores all executable instructions of the NanoProcessor.
+- **Register Bank:** Provides temporary storage for operands and computation results.
+- **Arithmetic Logic Unit (ALU):** Executes Addition, Negation, and Data Transfer (V1), plus Carry Look-Ahead Addition and Comparison (V2).
+- **Comparator (Version 2):** Produces Equal, Less Than, and Greater Than flags.
+- **Seven Segment Display:** Displays processor output directly on the Basys 3 FPGA board.
 
-Responsible for instruction fetch, decoding, and generation of control signals required for processor execution.
-
----
-
-## Program Counter
-
-Maintains the address of the next instruction stored in Program ROM.
-
----
-
-## Program ROM
-
-Stores all executable instructions of the NanoProcessor.
-
----
-
-## Register Bank
-
-Provides temporary storage for operands and computation results.
-
----
-
-## Arithmetic Logic Unit (ALU)
-
-Executes arithmetic and logical operations including:
-
-- Addition
-- Negation
-- Data Transfer
-
-Version 2 additionally supports:
-
-- Carry Look-Ahead Addition
-- Comparison Operations
-
----
-
-## Comparator (Version 2)
-
-Produces the following processor flags:
-
-- Equal
-- Less Than
-- Greater Than
-
----
-
-## Processor Flags
-
-Version 2 introduces processor status flags.
+### Processor Flags (Version 2)
 
 | Flag | Description |
-|-------|-------------|
+| :--- | :--- |
 | Zero | Result equals zero |
 | Overflow | Arithmetic overflow |
 | Equal | Operands are equal |
@@ -216,202 +142,82 @@ Version 2 introduces processor status flags.
 
 ---
 
-## Seven Segment Display
-
-Displays processor output directly on the Basys 3 FPGA board.
-
----
-
-# 📋 Instruction Set
+## 📋 Instruction Set
 
 | Instruction | Description |
-|------------|-------------|
-| MOV | Move Data |
-| ADD | Addition |
-| NEG | Two's Complement |
-| JZR | Jump if Zero |
-| CMP | Compare Registers *(V2)* |
-| CLA ADD | Carry Look-Ahead Addition *(V2)* |
+| :--- | :--- |
+| `MOV` | Move Data |
+| `ADD` | Addition |
+| `NEG` | Two's Complement |
+| `JZR` | Jump if Zero |
+| `CMP` | Compare Registers *(V2)* |
+| `CLA ADD` | Carry Look-Ahead Addition *(V2)* |
 
 ---
 
-# 🚀 Project Versions
+## 💻 FPGA Implementation
 
-## Version 1 — Basic NanoProcessor
+- **Target Board:** Digilent Basys 3 FPGA
+- **Development Software:** Xilinx Vivado
+- **Constraint File:** `constraints/Basys3_Master.xdc`
 
-Features:
-
-- ALU
-- Register Bank
-- Decoder
-- Program Counter
-- Program ROM
-- Control Unit
+**Implementation Flow:** `Design → Simulation → Synthesis → Implementation → Bitstream Generation → FPGA Programming`
 
 ---
 
-## Version 2 — Extended NanoProcessor
+## 🚀 Getting Started
 
-Additional Features:
-
-- Comparator
-- Carry Look-Ahead Adder
-- Seven Segment Display
-- Processor Flags
-- Enhanced FPGA Demonstration
-
----
-
-# 💻 FPGA Implementation
-
-**Target Board**
-
-- Basys 3 FPGA
-
-**Development Software**
-
-- Xilinx Vivado
-
-**Constraint File**
-
-```
-constraints/Basys3.xdc
-```
-
-Implementation Flow
-
-```
-Design
-
-↓
-
-Simulation
-
-↓
-
-Synthesis
-
-↓
-
-Implementation
-
-↓
-
-Bitstream Generation
-
-↓
-
-FPGA Programming
-```
-
----
-
-# 📊 Functional Verification
-
-The processor was validated through simulation and FPGA implementation.
-
-Verified functionalities include:
-
-- Instruction execution
-- Register operations
-- ALU computations
-- Comparator outputs
-- Processor flags
-- Seven Segment Display
-- FPGA output behavior
-
----
-
-# 🚀 Getting Started
-
-## Clone Repository
+### Clone Repository
 
 ```bash
-git clone https://github.com/<your-username>/NanoProcessor-VHDL.git
+git clone https://github.com/AthishayaJ/NanoProcessor.git
 ```
+
+### Run in Vivado
+
+1. Create a new RTL project targeting the **Basys 3** board in **Xilinx Vivado**.
+2. Add the VHDL source files from `source/v1_basic/` or `source/v2_extended/`, along with `constraints/Basys3_Master.xdc`.
+3. Run **Synthesis → Implementation → Generate Bitstream → Program FPGA**.
+
+*(Prebuilt bitstreams are also available under `bitstreams/` for direct programming.)*
 
 ---
 
-## Open in Vivado
-
-Open the project using:
-
-```
-Xilinx Vivado
-```
-
----
-
-## Run
-
-1. Synthesis
-
-2. Implementation
-
-3. Generate Bitstream
-
-4. Program FPGA
-
----
-
-# 📚 Documentation
+## 📚 Documentation
 
 Complete documentation is available in the `docs` directory.
 
 | Document | Description |
-|-----------|-------------|
-| NanoProcessor_Lab_Report.pdf | Complete project report |
-| User_Manual_V1.pdf | Basic processor manual |
-| User_Manual_V2.pdf | Extended processor manual |
+| :--- | :--- |
+| [`NanoProcessort_LabReport.pdf`](docs/NanoProcessort_LabReport.pdf) | Complete project report |
+| [`Manual_for_Version_1_(basic).txt`](docs/Manual_for_Version_1_(basic).txt) | Basic processor manual |
+| [`Manual_for_Version_2_(extended).txt`](docs/Manual_for_Version_2_(extended).txt) | Extended processor manual |
 
 ---
 
-# 🛠 Tools & Technologies
+## 🛠 Tools & Technologies
 
-### Hardware Description Language
-
-- VHDL
-
-### FPGA
-
-- Basys 3 FPGA
-
-### IDE
-
-- Xilinx Vivado
-
-### Design Methodology
-
-- Structural Design
-- Modular Design
-
-### Version Control
-
-- Git
-- GitHub
+- **HDL:** VHDL
+- **FPGA:** Basys 3 FPGA
+- **IDE:** Xilinx Vivado
+- **Methodology:** Structural & Modular Design
+- **Version Control:** Git & GitHub
 
 ---
 
-# 👨‍💻 Team Contributions
+## 👨‍💻 Team Contributions
 
 | Team Member | Contribution |
-|-------------|--------------|
+| :--- | :--- |
 | Ayesmantha U.W.D.J | Execution Unit (Arithmetic & Logic) |
 | Athishaya J. | Control Unit (Instruction Fetch & Decode) |
 | Bandara P.M.D | Register Bank (Data Storage) |
 | Wijenayake W.M.P.S | Top-Level Integration, Routing & I/O |
 
-
-
 ---
 
+## Acknowledgements
 
-
-# Acknowledgements
-
-This project was completed as part of the **Computer Organization & Digital Design Laboratory** conducted by the **Department of Computer Science & Engineering, University of Moratuwa**.
+This project was completed as part of the **CS1050 — Computer Organization & Digital Design Laboratory** conducted by the **Department of Computer Science & Engineering, University of Moratuwa**.
 
 Special thanks to the course instructors and laboratory staff for their guidance throughout the project.
-
----
-
