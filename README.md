@@ -57,37 +57,6 @@ Includes every feature from Version 1 together with:
 - Enhanced Instruction Set
 - Improved FPGA Demonstration
 
----
-
-# 📸 Project Preview
-
-### Processor Architecture
-
-> *(Add architecture image here)*
-
-```
-docs/images/architecture.png
-```
-
----
-
-### FPGA Demonstration
-
-> *(Add FPGA board image here)*
-
-```
-screenshots/board.jpg
-```
-
----
-
-### Simulation Results
-
-> *(Add waveform image here)*
-
-```
-screenshots/waveform.png
-```
 
 ---
 
